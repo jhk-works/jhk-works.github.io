@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jihyun Kim | Statistics Ph.D. Student, University of Georgia</title>
+<meta name="description" content="Jihyun Kim, Statistics Ph.D. student at the University of Georgia. Simulation studies for clinical trial and Bayesian methods.">
+<style>
+  :root {
+    --ink: #1f2328; --muted: #59636e; --line: #e3e6ea; --accent: #9e1b32; --bg: #ffffff; --soft: #f6f7f9;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 56px 24px 72px; }
+  header { display: flex; align-items: center; gap: 24px; }
+  header .photo { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; flex: none; border: 1px solid var(--line); }
+  header h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 6px; letter-spacing: -0.01em; }
+  header .role { color: var(--muted); margin: 0 0 14px; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0; padding: 0; list-style: none; }
+  .links a { font-weight: 500; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  section { margin-top: 44px; }
+  h2 {
+    font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted);
+    margin: 0 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--line);
+  }
+  p { margin: 0 0 12px; }
+  .project { margin-bottom: 28px; }
+  .project h3 { font-size: 1.05rem; margin: 0 0 2px; line-height: 1.35; }
+  .meta { color: var(--muted); font-size: 0.9rem; margin: 0 0 8px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; }
+  .tags li { font-size: 0.78rem; background: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: 1px 10px; color: var(--muted); }
+  figure { margin: 14px 0 6px; }
+  figure img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; display: block; }
+  figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
+  ol.pubs { padding-left: 1.2em; margin: 0; }
+  ol.pubs li { margin-bottom: 10px; }
+  .me { font-weight: 600; }
+  ul.plain { padding-left: 1.1em; margin: 0; }
+  ul.plain li { margin-bottom: 6px; }
+  dl.edu { margin: 0; display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; }
+  dl.edu dt { font-weight: 500; }
+  dl.edu dd { margin: 0; color: var(--muted); font-size: 0.92rem; text-align: right; }
+  footer { margin-top: 56px; color: var(--muted); font-size: 0.85rem; }
+  @media (max-width: 520px) {
+    .wrap { padding-top: 36px; }
+    header { flex-direction: column; align-items: flex-start; gap: 16px; }
+    header .photo { width: 96px; height: 96px; }
+    dl.edu { grid-template-columns: 1fr; }
+    dl.edu dd { text-align: left; margin-bottom: 6px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <img class="photo" src="assets/photo.jpg" alt="Jihyun Kim" width="112" height="112">
+  <div>
+  <h1>Jihyun Kim</h1>
+  <p class="role">Ph.D. student in Statistics, University of Georgia &middot; Athens, GA</p>
+  <ul class="links">
+    <li><a href="mailto:jihyunkim@uga.edu">jihyunkim@uga.edu</a></li>
+    <li><a href="https://github.com/jhk-works">GitHub</a></li>
+    <li><a href="https://scholar.google.com/citations?user=dxuj1jgAAAAJ&amp;hl=en">Google Scholar</a></li>
+  </ul>
+  </div>
+</header>
+
+<section id="about">
+  <h2>About</h2>
+  <p>I design simulation studies that show when statistical methods for clinical trials and Bayesian inference work, and when they mislead. Recent projects compare the win ratio with time-to-first-event analysis of composite endpoints, and measure how an informative prior from external data changes Bayesian inference of disease transmission.</p>
+  <p>Before my Ph.D., I worked on genomic risk prediction and single-cell and spatial transcriptomics. I am looking for a summer 2027 biostatistics or statistical research internship.</p>
+</section>
+
+<section id="research">
+  <h2>Research</h2>
+
+  <div class="project">
+    <h3>When does the win ratio help? A simulation study of a hierarchical composite endpoint</h3>
+    <p class="meta">Independent project, 2026 &middot; <a href="https://github.com/jhk-works/win-ratio-simulation">Code and results on GitHub</a></p>
+    <p>Compared the win ratio (Finkelstein&ndash;Schoenfeld test) with time-to-first-event and death-only log-rank tests in 30 trial settings, 2,000 simulated trials each, validated against theory, the BuyseTest package, and a SAS re-analysis. When a drug raised mortality (HR 1.3) but reduced hospitalization (HR 0.7), time to first event favored the drug in up to 45% of trials, and the win ratio changed direction as follow-up grew from 1 to 4 years.</p>
+    <figure>
+      <img src="assets/fig2_win_ratio_by_followup.png" alt="Estimated win ratio by length of follow-up for each treatment-effect scenario" loading="lazy">
+      <figcaption>Estimated win ratio by minimum follow-up. With effects in opposite directions, the win ratio moves from favoring treatment to favoring control.</figcaption>
+    </figure>
+    <ul class="tags"><li>clinical trial simulation</li><li>composite endpoints</li><li>survival analysis</li><li>R</li><li>SAS</li></ul>
+  </div>
+
+  <div class="project">
+    <h3>Bayesian inference of transmission networks from incomplete outbreak data</h3>
+    <p class="meta">Ph.D. research with Liang Liu, 2025&ndash;present &middot; Poster, ASA SLDS 2026</p>
+    <p>A simulation study comparing two Bayesian methods (BetNet and TransPhylo) that infer who infected whom in an outbreak. I designed the scenarios so that the effect of each factor (outbreak size, sampling fraction, mutation rate, within-host diversity) on accuracy can be read separately, which shows under which conditions each method is more accurate. I also checked how much using external data as prior information helps when that information is right and hurts when it is wrong. Along the way I verified the MCMC sampler against its derivation, fixed errors in the Julia implementation, added an infection-time update, and ran 3,360 MCMC analyses on a Slurm cluster.</p>
+    <ul class="tags"><li>Bayesian inference</li><li>MCMC</li><li>simulation design</li><li>Julia</li><li>HPC</li></ul>
+  </div>
+
+  <div class="project">
+    <h3>Spatially varying regression of Alzheimer&rsquo;s tau and amyloid PET</h3>
+    <p class="meta">Research assistant with Xianyan Chen and Xinyi Li, 2026&ndash;present &middot; ADNI data</p>
+    <p>Which brain regions show tau and amyloid, the hallmark proteins of Alzheimer&rsquo;s disease, in relation to diagnosis, age, sex, and APOE &epsilon;4? We model each PET image as a smooth function over the brain and estimate a separate effect at every location, using bivariate penalized splines over a triangulation that follows the brain&rsquo;s irregular shape, with simultaneous confidence bands from the wild bootstrap. I built the image processing pipeline (FreeSurfer, SPM12) and the analysis cohorts, and made the choice of smoothing level stable when the data change slightly.</p>
+    <ul class="tags"><li>functional data</li><li>splines</li><li>bootstrap</li><li>neuroimaging</li><li>R</li></ul>
+  </div>
+
+  <div class="project">
+    <h3>Survival after liver transplant in the UNOS registry</h3>
+    <p class="meta">Collaboration with Junho Song (Penn State College of Medicine), 2024 &middot; ASCO 2025 abstract</p>
+    <p>Modeled post-transplant survival with Cox regression and 5-year mortality with logistic regression in 21,182 registry records, and predicted 1-year liver cancer recurrence with XGBoost (AUC above 0.80), using five-fold cross-validation.</p>
+    <ul class="tags"><li>Cox regression</li><li>prediction</li><li>XGBoost</li></ul>
+  </div>
+
+  <div class="project">
+    <h3>Earlier research</h3>
+    <ul class="plain">
+      <li>Polygenic risk score for type 2 diabetes in a Korean population, validated in an independent cohort (Sookmyung Women&rsquo;s University, 2020&ndash;2021; <em>Scientific Reports</em>).</li>
+      <li>Bulk, single-cell, and spatial transcriptomics analysis (Korea University, 2021&ndash;2024; co-author in <em>Nature Communications</em> and <em>Science Immunology</em>).</li>
+    </ul>
+  </div>
+</section>
+
+<section id="publications">
+  <h2>Publications</h2>
+  <ol class="pubs">
+    <li>Xu, J., <span class="me">Kim, J.</span>, Ji, P., et al. (2026). A Bayesian framework for the network analysis of transmission dynamics in infectious disease. <em>Journal of Molecular Evolution</em>.</li>
+    <li>Kim, E., Kim, Y., Hong, S., &hellip;, <span class="me">Kim, J.</span>, et al. (2025). Single rosette-based generation of uniform cortical assembloids recapitulating cellular interactions between neurons and glial cells. <em>Nature Communications</em>, 16, 11362.</li>
+    <li>Song, J., <span class="me">Kim, J.</span>, et al. (2025). AI-driven prediction of post-transplant survival and stratification of HCC recurrence risk. <em>Journal of Clinical Oncology</em>, 43(16_suppl), 4114. ASCO Annual Meeting abstract.</li>
+    <li>Song, M., Kwak, S. H., &amp; <span class="me">Kim, J.</span> (2024). Risk prediction and interaction analysis using polygenic risk score of type 2 diabetes in a Korean population. <em>Scientific Reports</em>, 14, 6790.</li>
+    <li>Zehentmeier, S., Lim, V. Y., Ma, Y., &hellip;, <span class="me">Kim, J.</span>, et al. (2022). Dysregulated stem cell niches and altered lymphocyte recirculation cause B and T cell lymphopenia in WHIM syndrome. <em>Science Immunology</em>, 7(75), eabo3170.</li>
+  </ol>
+</section>
+
+<section id="posters">
+  <h2>Conference posters</h2>
+  <ol class="pubs">
+    <li><span class="me">Kim, J.</span>, &amp; Liu, L. (2026). Reconstructing transmission networks from incomplete data: simulation benchmarks of BetNet and TransPhylo. ASA Statistical Learning and Data Science (SLDS) Conference, New York, NY.</li>
+    <li>Huynh, M. A.*, <span class="me">Kim, J.</span>*, &amp; Wang, S. (2026). Benchmarking cell-location recovery and spatial ligand&ndash;receptor inference. American Society of Human Genetics (ASHG) Annual Meeting, Montr&eacute;al. (*equal contribution)</li>
+  </ol>
+</section>
+
+<section id="education">
+  <h2>Education</h2>
+  <dl class="edu">
+    <dt>Ph.D. in Statistics, University of Georgia</dt><dd>2024&ndash;expected 2029</dd>
+    <dt>M.S. in Biomedical Sciences, Korea University</dt><dd>2024</dd>
+    <dt>B.S. in Statistics, Sookmyung Women&rsquo;s University, magna cum laude</dt><dd>2021</dd>
+  </dl>
+</section>
+
+<section id="teaching">
+  <h2>Teaching</h2>
+  <ul class="plain">
+    <li>Graduate Teaching Assistant, Department of Statistics, University of Georgia, 2024&ndash;2025. UGA Student Employee of the Year (2025).</li>
+    <li>Workshop instructor, spatial transcriptomics analysis in R and Python, four national bioinformatics meetings, 2023.</li>
+  </ul>
+</section>
+
+<section id="skills">
+  <h2>Computing</h2>
+  <p>R, Julia, Python, Stan, SAS (SAS Certified Advanced Programmer), Bash, Linux HPC with Slurm, LaTeX, Git.</p>
+</section>
+
+<footer>Last updated December 2026.</footer>
+
+</div>
+</body>
+</html>
